@@ -4,6 +4,8 @@ Production B2B website for **SattvikMinds** — clinician-led virtual reality (V
 
 This README is written so **anyone** — from a beginner reading the code for the first time to a senior engineer deploying it to production — can understand how the entire codebase starts, runs, stores data, stays secure, and deploys.
 
+> **New developer? Read [`docs/HANDOVER.md`](./docs/HANDOVER.md) first** — it covers 15-minute onboarding, "Do-Not-Touch" gotchas, locked brand/clinical copy rules, and troubleshooting.
+
 ---
 
 ## 1. Tech Stack

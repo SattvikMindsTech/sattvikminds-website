@@ -1,0 +1,15 @@
+{
+  "name": "SattvikMinds",
+  "short_name": "SattvikMinds",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#192682",
+  "background_color": "#EDF1F6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

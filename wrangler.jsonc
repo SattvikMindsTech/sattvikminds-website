@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sattvikminds-web",
+  "compatibility_date": "2026-12-27",
+  "pages_build_output_dir": "dist",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  // Bind your D1 database in Cloudflare Pages -> Settings -> Bindings (variable: DB),
+  // or uncomment below and paste the real database_id before running Wrangler CLI commands.
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "sattvikminds-admin-db",
+  //     "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+  //     "migrations_dir": "migrations"
+  //   }
+  // ]
+}

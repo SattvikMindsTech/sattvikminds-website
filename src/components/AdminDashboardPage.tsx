@@ -218,9 +218,16 @@ function renderDeltaBadge(delta: number | null) {
   );
 }
 
+// WHY: Prefix leading spreadsheet formula characters (=, +, -, @, tab, CR)
+// with a single quote so exported CSVs cannot execute formulas in Excel/Sheets.
+function escapeCsvCell(val: string | number | null | undefined): string {
+  const raw = String(val ?? '');
+  const neutralized = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return `"${neutralized.replace(/"/g, '""')}"`;
+}
+
 function exportMetricsCsv(summary: MetricsSummary) {
-  const escape = (val: string | number) =>
-    `"${String(val ?? '').replace(/"/g, '""')}"`;
+  const escape = escapeCsvCell;
   const lines: string[] = [
     ['SattvikMinds Analytics Report', summary.rangeLabel].map(escape).join(','),
     ['Generated At', new Date().toISOString()].map(escape).join(','),
@@ -410,7 +417,7 @@ function exportInquiriesCsv(rows: AdminInquiry[]) {
     'Admin Notes',
     'Created At',
   ];
-  const escape = (val: string) => `"${(val ?? '').replace(/"/g, '""')}"`;
+  const escape = escapeCsvCell;
   const lines = [
     headers.map(escape).join(','),
     ...rows.map((r) =>
